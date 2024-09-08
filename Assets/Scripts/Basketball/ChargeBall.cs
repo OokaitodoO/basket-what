@@ -25,31 +25,41 @@ public class ChargeBall : MonoBehaviour
 
     void OnMouseDown()
     {
-        isDragging = true;
-        rb.isKinematic = true;
-        startMousePosition = Input.mousePosition;
+        if (GameManager.Instance.currentState == GameState.Play)
+        {
+            isDragging = true;
+            rb.isKinematic = true;
+            startMousePosition = Input.mousePosition;
+        }
     }
     void OnMouseUp()
     {
-        isDragging = false;
-        rb.isKinematic = false;
-        endMousePosition = Input.mousePosition;
-        AddImpulseForce();
-        lineRenderer.positionCount = 0;
+        if (GameManager.Instance.currentState == GameState.Play)
+        {
+            isDragging = false;
+            rb.isKinematic = false;
+            endMousePosition = Input.mousePosition;
+            AddImpulseForce();
+            lineRenderer.positionCount = 0;
+        }
     }
 
     void Update()
     {
-        if (isDragging)
+        Debug.Log($"gameState: {GameManager.Instance.currentState}");
+        if (GameManager.Instance.currentState == GameState.Play)
         {
-            DragObject();
-            UpdateLineRenderer();
-        }
-        if (Input.GetKeyDown(KeyCode.A))
-        {
-            transform.position = Oripos;
-            transform.rotation = Quaternion.identity;
-            rb.isKinematic = true;
+            if (isDragging)
+            {
+                DragObject();
+                UpdateLineRenderer();
+            }
+            if (Input.GetKeyDown(KeyCode.A))
+            {
+                transform.position = Oripos;
+                transform.rotation = Quaternion.identity;
+                rb.isKinematic = true;
+            }
         }
     }
 

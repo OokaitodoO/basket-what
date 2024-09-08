@@ -1515,10 +1515,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: SceneTransition
       objectReference: {fileID: 0}
-    - target: {fileID: 725664019740672354, guid: e47c820d80bb8d3488c59d7b171ce578, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7145987351574454111, guid: e47c820d80bb8d3488c59d7b171ce578, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

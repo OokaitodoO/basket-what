@@ -6,6 +6,10 @@ TagManager:
   tags:
   - Ball
   - Transition
+  - CountDownTime
+  - FireBall
+  - IceBall
+  - RockBall
   layers:
   - Default
   - TransparentFX
