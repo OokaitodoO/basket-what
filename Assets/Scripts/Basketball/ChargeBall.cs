@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class ChargeBall : MonoBehaviour
 {
-   public float upwardForceMultiplier = 2f;
-    public float forwardForceMultiplier = 0.5f;
+   public float upwardForceMultiplier = 0.17f;
+    public float forwardForceMultiplier = 0.07f;
     public float maxDragDistance = 100f;
     private Rigidbody rb;
     private bool isDragging = false;
@@ -15,7 +15,7 @@ public class ChargeBall : MonoBehaviour
 
     void Start()
     {
-        Oripos = transform.position;
+        Oripos =  transform.position;
         rb = GetComponent<Rigidbody>();
         lineRenderer = GetComponent<LineRenderer>();
         lineRenderer.startWidth = 0.1f;
@@ -51,7 +51,6 @@ public class ChargeBall : MonoBehaviour
         {
             if (isDragging)
             {
-                DragObject();
                 UpdateLineRenderer();
             }
             if (Input.GetKeyDown(KeyCode.A))
@@ -63,24 +62,15 @@ public class ChargeBall : MonoBehaviour
         }
     }
 
-    void DragObject()
-    {
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        RaycastHit hit;
-
-        if (Physics.Raycast(ray, out hit))
-        {
-            Vector3 dragPosition = new Vector3(hit.point.x, hit.point.y, transform.position.z);
-            transform.position = dragPosition;
-        }
-    }
+    
 
     void AddImpulseForce()
     {
-        float dragDistance = Mathf.Clamp(startMousePosition.y - endMousePosition.y, 0, maxDragDistance);
+        Vector3 dragDistance = startMousePosition - endMousePosition;
+        float dragDistanceY = Mathf.Clamp(startMousePosition.y - endMousePosition.y, -100, maxDragDistance);
 
-        Vector3 upwardForce = Vector3.up * dragDistance * upwardForceMultiplier;
-        Vector3 forwardForce = Vector3.forward * dragDistance * forwardForceMultiplier;
+        Vector3 upwardForce = dragDistance * upwardForceMultiplier;
+        Vector3 forwardForce = Vector3.forward * dragDistanceY * forwardForceMultiplier;
         Vector3 combinedForce = upwardForce + forwardForce;
 
         rb.AddForce(combinedForce, ForceMode.Impulse);
@@ -89,26 +79,19 @@ public class ChargeBall : MonoBehaviour
     void UpdateLineRenderer()
     {
        
-        float dragDistance = Mathf.Clamp(startMousePosition.y - Input.mousePosition.y, 0, maxDragDistance);
+        Vector3 dragDistance = startMousePosition - Input.mousePosition;
+        float dragDistanceY = Mathf.Clamp(startMousePosition.y - Input.mousePosition.y, -100, maxDragDistance);
 
-        Vector3 upwardForce = Vector3.up * dragDistance * upwardForceMultiplier;
-        Vector3 forwardForce = Vector3.forward * dragDistance * forwardForceMultiplier;
+        Vector3 upwardForce = dragDistance * upwardForceMultiplier;
+        Vector3 forwardForce = Vector3.forward * dragDistanceY * forwardForceMultiplier;
         Vector3 combinedForce = (upwardForce + forwardForce)/5;
-
+        
+        Debug.Log(combinedForce);
       
         lineRenderer.positionCount = 2;
-        lineRenderer.SetPosition(0, transform.position);
-        lineRenderer.SetPosition(1, transform.position + combinedForce);
+        lineRenderer.SetPosition(0,  transform.position);
+        lineRenderer.SetPosition(1,  transform.position + combinedForce);
     }
-    // void AddImpulseForce()
-    // {
-    //     
-    //     float dragDistance = startMousePosition.y - endMousePosition.y;
-    //     
-    //     Vector3 forceDirection = new Vector3(0, 1, 1).normalized;
-    //     Vector3 impulse = forceDirection * dragDistance * forceMultiplier;
-    //     
-    //     rb.AddForce(impulse, ForceMode.Impulse);
-    // }
+   
   
 }
