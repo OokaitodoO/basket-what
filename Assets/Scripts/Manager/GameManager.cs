@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
@@ -12,6 +14,7 @@ public class GameManager : MonoBehaviour
 
     public float time;
     public int score;
+    public int highScore;
 
     private GameState _currentState;
     public GameState currentState
@@ -22,12 +25,18 @@ public class GameManager : MonoBehaviour
         }
     }
     private TextMeshProUGUI _countDownText;
+
+    public delegate void OnGameStart();
+    public static OnGameStart onGameStart;
+    
     
     private void Awake()
     {
         if (!Instance)
         {
             Instance = this;
+            if(PlayerPrefs.HasKey("HighScore"))
+                highScore = PlayerPrefs.GetInt("HighScore");
             DontDestroyOnLoad(this);
         }
         else
@@ -44,11 +53,32 @@ public class GameManager : MonoBehaviour
     private void OnEnable()
     {
         SceneManager.sceneLoaded += SceneManagerOnsceneLoaded; 
+        Timer.onTimeUp += OnTimeUp;
     }
-    
     private void OnDisable()
     {
+        Timer.onTimeUp -= OnTimeUp;
         SceneManager.sceneLoaded -= SceneManagerOnsceneLoaded; 
+    }
+    
+    private void OnTimeUp()
+    {
+        _currentState = GameState.GameOver;
+        highScore = CheckHighScore();
+        SceneManager.LoadScene("GameOver");
+    }
+
+    private int CheckHighScore()
+    {
+        if (score > highScore)
+        {
+            PlayerPrefs.SetInt("HighScore", highScore);
+            return score;
+        }
+        else
+        {
+            return highScore;
+        }
     }
 
     private void SceneManagerOnsceneLoaded(Scene scene, LoadSceneMode mode)
@@ -85,6 +115,8 @@ public class GameManager : MonoBehaviour
         var textPanel = _countDownText.transform.parent.gameObject;
         var textCanvas = textPanel.transform.parent.gameObject;
         textCanvas.SetActive(false);
+        //Game start here
+        onGameStart?.Invoke();
         _currentState = GameState.Play;
     }
 }

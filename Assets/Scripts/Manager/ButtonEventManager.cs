@@ -52,12 +52,19 @@ public class ButtonEventManager : MonoBehaviour
         transitionAnimator.SetTrigger("Start");
         yield return new WaitForSeconds(1.5f);
         //Load scene
+        GameManager.Instance.score = 0;
         SceneManager.LoadScene(name);
     }
 
     public void ButtonLoadScene(string name)
     {
         StartCoroutine(LoadScene(name));
+    }
+
+    public void ResetHighScore()
+    {
+        PlayerPrefs.SetInt("HighScore", 0);
+        GameManager.Instance.highScore = PlayerPrefs.GetInt("HighScore");
     }
 
     public void ExitProgram()

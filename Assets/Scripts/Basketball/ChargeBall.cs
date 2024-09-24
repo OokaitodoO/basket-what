@@ -1,13 +1,15 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ChargeBall : MonoBehaviour
 {
-   public float upwardForceMultiplier = 0.17f;
+    public float upwardForceMultiplier = 0.17f;
     public float forwardForceMultiplier = 0.07f;
     public float maxDragDistance = 100f;
     private Rigidbody rb;
     private bool isDragging = false;
+    private bool isShooted = false;
     private Vector3 startMousePosition;
     private Vector3 endMousePosition;
     private Vector3 Oripos;
@@ -27,20 +29,30 @@ public class ChargeBall : MonoBehaviour
     {
         if (GameManager.Instance.currentState == GameState.Play)
         {
-            isDragging = true;
-            rb.isKinematic = true;
-            startMousePosition = Input.mousePosition;
+            if (!isShooted)
+            {
+                isDragging = true;
+                rb.isKinematic = true;
+                startMousePosition = Input.mousePosition;    
+            }
+            
         }
     }
     void OnMouseUp()
     {
         if (GameManager.Instance.currentState == GameState.Play)
         {
-            isDragging = false;
-            rb.isKinematic = false;
-            endMousePosition = Input.mousePosition;
-            AddImpulseForce();
-            lineRenderer.positionCount = 0;
+            if (!isShooted)
+            {
+                isShooted = true;
+                isDragging = false;
+                rb.isKinematic = false;
+                endMousePosition = Input.mousePosition;
+                AddImpulseForce();
+                lineRenderer.positionCount = 0;   
+                Destroy(this.gameObject, 3.5f);   
+                Spawner.onSpawn?.Invoke();
+            }
         }
     }
 
@@ -53,12 +65,14 @@ public class ChargeBall : MonoBehaviour
             {
                 UpdateLineRenderer();
             }
-            if (Input.GetKeyDown(KeyCode.A))
-            {
-                transform.position = Oripos;
-                transform.rotation = Quaternion.identity;
-                rb.isKinematic = true;
-            }
+            
+            //This use for test
+            // if (Input.GetKeyDown(KeyCode.A))
+            // {
+            //     transform.position = Oripos;
+            //     transform.rotation = Quaternion.identity;
+            //     rb.isKinematic = true;
+            // }
         }
     }
 
@@ -67,11 +81,12 @@ public class ChargeBall : MonoBehaviour
     void AddImpulseForce()
     {
         Vector3 dragDistance = startMousePosition - endMousePosition;
+        // Vector3 dragDistance = (startMousePosition - endMousePosition)/100;
         float dragDistanceY = Mathf.Clamp(startMousePosition.y - endMousePosition.y, -100, maxDragDistance);
 
         Vector3 upwardForce = dragDistance * upwardForceMultiplier;
         Vector3 forwardForce = Vector3.forward * dragDistanceY * forwardForceMultiplier;
-        Vector3 combinedForce = upwardForce + forwardForce;
+        Vector3 combinedForce = (upwardForce + forwardForce) * 0.5f;
 
         rb.AddForce(combinedForce, ForceMode.Impulse);
     }
@@ -80,13 +95,15 @@ public class ChargeBall : MonoBehaviour
     {
        
         Vector3 dragDistance = startMousePosition - Input.mousePosition;
+        // Vector3 dragDistance = (startMousePosition - Input.mousePosition)/100;
         float dragDistanceY = Mathf.Clamp(startMousePosition.y - Input.mousePosition.y, -100, maxDragDistance);
 
         Vector3 upwardForce = dragDistance * upwardForceMultiplier;
         Vector3 forwardForce = Vector3.forward * dragDistanceY * forwardForceMultiplier;
-        Vector3 combinedForce = (upwardForce + forwardForce)/5;
+        // Vector3 combinedForce = (upwardForce + forwardForce)/5;
+        Vector3 combinedForce = (upwardForce + forwardForce) / 10;
         
-        Debug.Log(combinedForce);
+        // Debug.Log(combinedForce);
       
         lineRenderer.positionCount = 2;
         lineRenderer.SetPosition(0,  transform.position);
