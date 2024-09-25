@@ -150,6 +150,7 @@ MonoBehaviour:
   upwardForceMultiplier: 0.17
   forwardForceMultiplier: 0.07
   maxDragDistance: 100
+  mySprite: {fileID: 21300000, guid: 56116e0e4cbca1249946fab20950defa, type: 3}
 --- !u!120 &8590842506575341440
 LineRenderer:
   serializedVersion: 2

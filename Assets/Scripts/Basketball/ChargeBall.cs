@@ -1,6 +1,7 @@
 using System;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ChargeBall : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class ChargeBall : MonoBehaviour
     private Vector3 endMousePosition;
     private Vector3 Oripos;
     private LineRenderer lineRenderer;
+
+    [Header("Sprite image")] public Sprite mySprite;
 
     void Start()
     {

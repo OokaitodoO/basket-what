@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: FireBall
       objectReference: {fileID: 0}
+    - target: {fileID: 1079392739380955632, guid: bcb3f70ac9459d2499989accb7cf1a6c, type: 3}
+      propertyPath: mySprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 0a2eb9beb4de63447969d3a8993c340d, type: 3}
     - target: {fileID: 3693279120667727546, guid: bcb3f70ac9459d2499989accb7cf1a6c, type: 3}
       propertyPath: m_LocalScale.x
       value: 4.59
