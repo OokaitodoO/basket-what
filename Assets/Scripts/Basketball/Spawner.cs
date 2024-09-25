@@ -7,7 +7,11 @@ using Random = UnityEngine.Random;
 public class Spawner : MonoBehaviour
 {
     public int limitBallQueue = 5;
+    
+    //WARNING set in scene, careful when the scene has problem
+    //this config will be missing
     public GameObject[] ballPrefabs;
+    
     public Queue<GameObject> ballQueue = new Queue<GameObject>();
 
     public delegate void OnSpawn();

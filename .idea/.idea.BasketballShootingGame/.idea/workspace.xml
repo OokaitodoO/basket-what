@@ -5,25 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a996bcc0-7d94-41b6-95d9-f72f6d11f5a8" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Assets/Assets/Simple FX Kit/Materials/FX_IndianOceanAssets_Triangles.mat" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets/Simple FX Kit/Materials/FX_IndianOceanAssets_Triangles.mat" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets/Simple FX Kit/Prefabs/Blood Splash.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets/Simple FX Kit/Prefabs/Blood Splash.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets/Simple FX Kit/Prefabs/Spheres Explode.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets/Simple FX Kit/Prefabs/Spheres Explode.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets/Simple FX Kit/Prefabs/Squares Explode.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets/Simple FX Kit/Prefabs/Squares Explode.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets/Simple FX Kit/Prefabs/Triangles Explode.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets/Simple FX Kit/Prefabs/Triangles Explode.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Assets/Simple FX Kit/Scenes/Demo.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Assets/Simple FX Kit/Scenes/Demo.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/SceneTransition.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/SceneTransition.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/ball.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/ball.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/GameOver.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/GameOver.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.BasketballShootingGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BasketballShootingGame/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/FireBall.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/FireBall.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/IceBall.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/IceBall.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Norball.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Norball.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/RockBall.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/RockBall.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Gameplay.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Gameplay.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Menu.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Menu.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/ScoreCheck.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/ScoreCheck.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Basketball/ChargeBall.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Basketball/ChargeBall.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Manager/AudioStorage.asset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Manager/AudioStorage.asset.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Manager/ButtonEventManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Manager/ButtonEventManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Manager/GameManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Manager/GameManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/EditorBuildSettings.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Basketball/Spawner.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Basketball/Spawner.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -117,7 +106,8 @@
       <workItem from="1724846219926" duration="6450000" />
       <workItem from="1726310503405" duration="2873000" />
       <workItem from="1726923419250" duration="4123000" />
-      <workItem from="1727164239832" duration="9977000" />
+      <workItem from="1727164239832" duration="11590000" />
+      <workItem from="1727258865739" duration="2915000" />
     </task>
     <servers />
   </component>
