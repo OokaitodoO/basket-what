@@ -8,12 +8,30 @@ public class HoopController : MonoBehaviour
 {
     private HoopStateContext _hoopStateContext;
 
-    private IHoopState _staticState, _linearState;
+    public HoopStateContext HoopStateContext
+    {
+        get
+        {
+            return _hoopStateContext;
+        }
+    }
 
-    [Header("Linear move state attribute")]
+    private IHoopState _staticState, _linearState, _giantState, _rotateState;
+
+    public Vector3 originPos { get; private set; }
+    public Vector3 originScale { get; private set; }
+    public Quaternion originRotation { get; private set; }
+
+    [Header("Linear move state attributes")]
     public float speed;
     public float moveDistance;
     public bool isReverse;
+
+    [Header("Giant hoop state attributes")]
+    public float giantScale;
+
+    [Header("Rotate hoop state attributes")]
+    public float angle;
     
     private void Start()
     {
@@ -21,6 +39,12 @@ public class HoopController : MonoBehaviour
 
         _staticState = gameObject.AddComponent<StaticHoopState>();
         _linearState = gameObject.AddComponent<LinearMoveHoopState>();
+        _giantState = gameObject.AddComponent<GiantState>();
+        _rotateState = gameObject.AddComponent<HoopRotateState>();
+        
+        originPos = transform.position;
+        originScale = transform.localScale;
+        originRotation = transform.rotation;
     }
 
     public void StaticState()
@@ -31,5 +55,15 @@ public class HoopController : MonoBehaviour
     public void LinearMoveState()
     {
         _hoopStateContext.Transition(_linearState);
+    }
+
+    public void GiantHoopState()
+    {
+        _hoopStateContext.Transition(_giantState);
+    }
+
+    public void RotateHoopState()
+    {
+        _hoopStateContext.Transition(_rotateState);
     }
 }

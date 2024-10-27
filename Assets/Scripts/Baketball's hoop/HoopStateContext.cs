@@ -15,6 +15,7 @@ public class HoopStateContext
     public HoopStateContext(HoopController controller)
     {
         _controller = controller;
+        Debug.Log("Constructur");
     }
 
     public void Transition()
@@ -24,8 +25,30 @@ public class HoopStateContext
 
     public void Transition (IHoopState state)
     {
-        CurrentHoopState = state;
+        IHoopState oldState = CurrentHoopState;
+        IHoopState newState = state;
+
+        //Transition current state to new state
+        if (CurrentHoopState is not null)
+        {
+            if (oldState is GiantState)
+            {
+                _controller.gameObject.transform.localScale = _controller.originScale;
+            }
+            else if (oldState is LinearMoveHoopState)
+            {
+                _controller.gameObject.transform.position = _controller.originPos;
+            }    
+            else if (oldState is HoopRotateState)
+            {
+                _controller.gameObject.transform.position = _controller.originPos;
+                _controller.gameObject.transform.rotation = _controller.originRotation;
+            }
+        }
+        
+        CurrentHoopState = newState;
         CurrentHoopState.Handle(_controller);
+        
     }
 
 }

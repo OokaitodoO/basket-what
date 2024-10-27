@@ -10,7 +10,8 @@ public class HoopClient : MonoBehaviour
 
     [Header("Event time")] 
     public float moveHoop;
-    public float storm;
+    public float giantHoop;
+    public float staticHoop;
 
     private Dictionary<string, bool> _changedStates = new Dictionary<string, bool>();
     
@@ -18,21 +19,29 @@ public class HoopClient : MonoBehaviour
     private void Start()
     {
         _changedStates.TryAdd("LinearMove", false);
-        
+        _changedStates.TryAdd("GiantHoop", false);
+        _changedStates.TryAdd("StaticHoop", false);
+
     }
 
     private void Update()
     {
         //Check if time countdown below moveHoop (event time) then change hoop state 
-        if (timer.TimeCounter < moveHoop && !_changedStates["LinearMove"])
+        if (timer.TimeCounter <= moveHoop && !_changedStates["LinearMove"])
         {
-            Debug.Log($"Do linearMove event");
-            controller.LinearMoveState();
+            controller.RotateHoopState();
             _changedStates["LinearMove"] = true;
         }
-        else if (timer.TimeCounter < storm)
+        else if (timer.TimeCounter <= giantHoop && !_changedStates["GiantHoop"])
         {
-            //do another event here
+            controller.GiantHoopState();
+            _changedStates["GiantHoop"] = true;
+        }
+        else if (timer.TimeCounter <= staticHoop && !_changedStates["StaticHoop"])
+        {
+            controller.StaticState();
+            _changedStates["StaticHoop"] = true;
         }
     }
 }
+

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class StaticHoopState : MonoBehaviour, IHoopState
@@ -16,7 +17,10 @@ public class StaticHoopState : MonoBehaviour, IHoopState
     {
         if (_controller)
         {
-            Debug.Log($"Now, on the static state");
+            if (_controller.HoopStateContext.CurrentHoopState is StaticHoopState)
+            {
+                transform.position = _controller.originPos;
+            }
         }
     }
 }

@@ -7209,12 +7209,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1133688904}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: -0.097263105, y: -0.992382, z: -1.6103247}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.48631552, y: -4.2399096, z: 0.7626233}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4731434774869508710}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1133688906
 MonoBehaviour:
@@ -7231,7 +7231,8 @@ MonoBehaviour:
   controller: {fileID: 5396084694216825053}
   timer: {fileID: 1413833146}
   moveHoop: 25
-  storm: 0
+  giantHoop: 20
+  staticHoop: 15
 --- !u!4 &1143425610 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 3880f8bfaacfb6843880b99fa38284f3, type: 3}
@@ -11339,7 +11340,6 @@ Transform:
   - {fileID: 5307555521599680490}
   - {fileID: 6998652387823250492}
   - {fileID: 1930934922}
-  - {fileID: 1133688905}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!4 &5307555521599680490
@@ -11418,6 +11418,8 @@ MonoBehaviour:
   speed: 1
   moveDistance: 1
   isReverse: 0
+  giantScale: 5
+  angle: 45
 --- !u!4 &6998652387823250492
 Transform:
   m_ObjectHideFlags: 0
@@ -11500,6 +11502,7 @@ SceneRoots:
   - {fileID: 97190364}
   - {fileID: 1246553863}
   - {fileID: 310042588}
+  - {fileID: 1133688905}
   - {fileID: 4731434774869508710}
   - {fileID: 1043170104}
   - {fileID: 1853782996}

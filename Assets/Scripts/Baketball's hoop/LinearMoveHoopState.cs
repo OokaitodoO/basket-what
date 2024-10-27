@@ -21,32 +21,36 @@ public class LinearMoveHoopState : MonoBehaviour, IHoopState
     {
         if (_controller)
         {
-            if (!_controller.isReverse)
+            if (_controller.HoopStateContext.CurrentHoopState is LinearMoveHoopState)
             {
-                Vector3 movement = new Vector3(_controller.speed, 0,0) * Time.deltaTime;
-                float destination = _controller.moveDistance + _originPos.x; 
+                if (!_controller.isReverse)
+                {
+                    Vector3 movement = new Vector3(_controller.speed, 0,0) * Time.deltaTime;
+                    float destination = _controller.moveDistance + _originPos.x; 
             
-                transform.position += movement;
+                    transform.position += movement;
 
-                //Reverse
-                if (transform.position.x >= destination)
-                {
-                    _controller.isReverse = !_controller.isReverse;
+                    //Reverse
+                    if (transform.position.x >= destination)
+                    {
+                        _controller.isReverse = !_controller.isReverse;
+                    }
                 }
-            }
-            else if (_controller.isReverse)
-            {
-                Vector3 movement = new Vector3(_controller.speed, 0,0) * Time.deltaTime;
-                float destination = _originPos.x - _controller.moveDistance;
-            
-                transform.position -= movement;
-            
-                //Reverse
-                if (transform.position.x <= destination)
+                else if (_controller.isReverse)
                 {
-                    _controller.isReverse = !_controller.isReverse;
+                    Vector3 movement = new Vector3(_controller.speed, 0,0) * Time.deltaTime;
+                    float destination = _originPos.x - _controller.moveDistance;
+            
+                    transform.position -= movement;
+            
+                    //Reverse
+                    if (transform.position.x <= destination)
+                    {
+                        _controller.isReverse = !_controller.isReverse;
+                    }
                 }
-            }    
+            } 
+            
         }
         
         

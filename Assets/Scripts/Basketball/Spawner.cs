@@ -62,7 +62,6 @@ public class Spawner : MonoBehaviour
     private GameObject AddRandomBall()
     {
         int num = Random.Range((int)0, (int)4);
-        Debug.Log($"Random number : {num}");
         return ballPrefabs[num];
     }
 }
