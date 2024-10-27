@@ -37,10 +37,10 @@ public class Spawner : MonoBehaviour
         }
     }
 
-    private void Update()
+    /*private void Update()
     {
         Debug.Log($"Queue : {ballQueue.Count}");
-    }
+    }*/
 
     private void StartSpawn()
     {

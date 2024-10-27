@@ -15,7 +15,7 @@ public class Timer : MonoBehaviour
     public float timeLimit;
 
     private bool _isTimer;
-    private float _timer;
+    public float TimeCounter { get; private set; }
 
     private void OnEnable()
     {
@@ -36,7 +36,7 @@ public class Timer : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        _timer = timeLimit;
+        TimeCounter = timeLimit;
     }
 
     // Update is called once per frame
@@ -44,9 +44,9 @@ public class Timer : MonoBehaviour
     {
         if(!_isTimer) return;
         
-        timeText.SetText($"Time left : {(int)_timer} sec");
-        _timer -= Time.deltaTime;
-        if (_timer <= 0)
+        timeText.SetText($"Time left : {(int)TimeCounter} sec");
+        TimeCounter -= Time.deltaTime;
+        if (TimeCounter <= 0)
         {
             //Time's up!
             _isTimer = false;

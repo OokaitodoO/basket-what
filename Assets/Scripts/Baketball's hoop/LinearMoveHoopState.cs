@@ -8,6 +8,7 @@ public class LinearMoveHoopState : MonoBehaviour, IHoopState
     private HoopController _controller;
 
     private Vector3 _originPos;
+    
     public void Handle(HoopController controller)
     {
         if(!_controller)
@@ -18,12 +19,36 @@ public class LinearMoveHoopState : MonoBehaviour, IHoopState
 
     private void Update()
     {
-        switch (_controller.isReverse)
+        if (_controller)
         {
-            case true:
-                break;
-            case false:
-                break;
+            if (!_controller.isReverse)
+            {
+                Vector3 movement = new Vector3(_controller.speed, 0,0) * Time.deltaTime;
+                float destination = _controller.moveDistance + _originPos.x; 
+            
+                transform.position += movement;
+
+                //Reverse
+                if (transform.position.x >= destination)
+                {
+                    _controller.isReverse = !_controller.isReverse;
+                }
+            }
+            else if (_controller.isReverse)
+            {
+                Vector3 movement = new Vector3(_controller.speed, 0,0) * Time.deltaTime;
+                float destination = _originPos.x - _controller.moveDistance;
+            
+                transform.position -= movement;
+            
+                //Reverse
+                if (transform.position.x <= destination)
+                {
+                    _controller.isReverse = !_controller.isReverse;
+                }
+            }    
         }
+        
+        
     }
 }

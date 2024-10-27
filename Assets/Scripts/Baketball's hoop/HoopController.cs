@@ -10,6 +10,7 @@ public class HoopController : MonoBehaviour
 
     private IHoopState _staticState, _linearState;
 
+    [Header("Linear move state attribute")]
     public float speed;
     public float moveDistance;
     public bool isReverse;

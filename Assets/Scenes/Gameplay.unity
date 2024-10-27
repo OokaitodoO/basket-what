@@ -1543,6 +1543,7 @@ GameObject:
   - component: {fileID: 320338532}
   - component: {fileID: 320338531}
   - component: {fileID: 320338533}
+  - component: {fileID: 320338534}
   m_Layer: 0
   m_Name: cm
   m_TagString: Untagged
@@ -1626,6 +1627,23 @@ MonoBehaviour:
   m_YawDamping: 0
   m_RollDamping: 0
   m_AngularDamping: 0
+--- !u!114 &320338534
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320338529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68bb026fafb42b14791938953eaace77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_NoiseProfile: {fileID: 11400000, guid: 69ce8388f6785dd4c8c39915efece2f4, type: 2}
+  m_PivotOffset: {x: 0, y: 0, z: 0}
+  m_AmplitudeGain: 0
+  m_FrequencyGain: 1
+  mNoiseOffsets: {x: -182.80185, y: 667.0885, z: 295.98593}
 --- !u!1 &334624411
 GameObject:
   m_ObjectHideFlags: 0
@@ -7166,6 +7184,54 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1c42e41b228c855429953b0fa910679c, type: 3}
+--- !u!1 &1133688904
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1133688905}
+  - component: {fileID: 1133688906}
+  m_Layer: 0
+  m_Name: ClientHoop
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1133688905
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1133688904}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: -0.097263105, y: -0.992382, z: -1.6103247}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4731434774869508710}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1133688906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1133688904}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3877575aefb62714290cf472350265fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  controller: {fileID: 5396084694216825053}
+  timer: {fileID: 1413833146}
+  moveHoop: 25
+  storm: 0
 --- !u!4 &1143425610 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 3880f8bfaacfb6843880b99fa38284f3, type: 3}
@@ -10372,6 +10438,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6391004a5ddd914184cd8eea44ec979, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  vCam: {fileID: 704102376}
+  _cmPerlin: {fileID: 0}
+  amplitude: 3
+  duration: 0.5
 --- !u!64 &1930934924
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -11269,6 +11339,7 @@ Transform:
   - {fileID: 5307555521599680490}
   - {fileID: 6998652387823250492}
   - {fileID: 1930934922}
+  - {fileID: 1133688905}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!4 &5307555521599680490
@@ -11324,6 +11395,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4731434774869508710}
+  - component: {fileID: 5396084694216825053}
   m_Layer: 0
   m_Name: BBallHoop2
   m_TagString: Untagged
@@ -11331,6 +11403,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &5396084694216825053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5396084694216825052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bd142aae4b82b34397b782370a92693, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 1
+  moveDistance: 1
+  isReverse: 0
 --- !u!4 &6998652387823250492
 Transform:
   m_ObjectHideFlags: 0
