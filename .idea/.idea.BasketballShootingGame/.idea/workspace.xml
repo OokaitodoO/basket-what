@@ -6,12 +6,12 @@
   <component name="ChangeListManager">
     <list default="true" id="a996bcc0-7d94-41b6-95d9-f72f6d11f5a8" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BasketballShootingGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BasketballShootingGame/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/FireBall.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/FireBall.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/IceBall.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/IceBall.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Norball.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Norball.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/RockBall.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/RockBall.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Gameplay.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Gameplay.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Basketball/ChargeBall.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Basketball/ChargeBall.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/HoopClient.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/HoopClient.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/HoopController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/HoopController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/HoopStateContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/HoopStateContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/LinearMoveHoopState.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/LinearMoveHoopState.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/StaticHoopState.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/StaticHoopState.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Basketball/Spawner.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Basketball/Spawner.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -23,6 +23,9 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/GiantState.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/HoopClient.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Baketball's hoop/HoopRotateState.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Manager/EffectManager.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Manager/EffectScriptObject.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Manager/GameEventObject.cs" root0="FORCE_HIGHLIGHTING" />
@@ -108,6 +111,8 @@
       <workItem from="1726923419250" duration="4123000" />
       <workItem from="1727164239832" duration="11590000" />
       <workItem from="1727258865739" duration="2915000" />
+      <workItem from="1730017570746" duration="8750000" />
+      <workItem from="1730051505003" duration="6713000" />
     </task>
     <servers />
   </component>

@@ -37,10 +37,10 @@ public class Spawner : MonoBehaviour
         }
     }
 
-    private void Update()
+    /*private void Update()
     {
         Debug.Log($"Queue : {ballQueue.Count}");
-    }
+    }*/
 
     private void StartSpawn()
     {
@@ -62,7 +62,6 @@ public class Spawner : MonoBehaviour
     private GameObject AddRandomBall()
     {
         int num = Random.Range((int)0, (int)4);
-        Debug.Log($"Random number : {num}");
         return ballPrefabs[num];
     }
 }
