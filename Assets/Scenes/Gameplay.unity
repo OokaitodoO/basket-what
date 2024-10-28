@@ -8214,14 +8214,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: NormalHoop
       objectReference: {fileID: 0}
-    - target: {fileID: 1581835333296209928, guid: ff472c99fa21b8343bd5b89791e610b6, type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: 595c0856163a11943970afd2ece69eb1, type: 2}
-    - target: {fileID: 2156046637409163899, guid: ff472c99fa21b8343bd5b89791e610b6, type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: d6bdc767fed433348b399b4ece06e855, type: 2}
     - target: {fileID: 3542634606345261311, guid: ff472c99fa21b8343bd5b89791e610b6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

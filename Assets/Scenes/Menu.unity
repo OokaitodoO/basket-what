@@ -97,7 +97,7 @@ LightmapSettings:
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 0}
-  m_LightingSettings: {fileID: 0}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: 884eed5128fb7ff438ebf0d4da2e669d, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -1170,7 +1170,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1527766218}
   - component: {fileID: 1527766217}
-  - component: {fileID: 1527766219}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
