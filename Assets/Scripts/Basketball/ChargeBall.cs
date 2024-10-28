@@ -16,7 +16,10 @@ public class ChargeBall : MonoBehaviour
     private Vector3 Oripos;
     private LineRenderer lineRenderer;
 
-    [Header("Sprite image")] public Sprite mySprite;
+    public float OriginRigidDrag { get; private set; }
+
+    [Header("Sprite image")] 
+    public Sprite mySprite;
 
     void Start()
     {
@@ -26,6 +29,8 @@ public class ChargeBall : MonoBehaviour
         lineRenderer.startWidth = 0.1f;
         lineRenderer.endWidth = 0.1f;
         lineRenderer.positionCount = 2;
+
+        OriginRigidDrag = rb.drag;
     }
 
     void OnMouseDown()

@@ -10,6 +10,7 @@ TagManager:
   - FireBall
   - IceBall
   - RockBall
+  - HUDCanvasPanel
   layers:
   - Default
   - TransparentFX

@@ -6,6 +6,7 @@ using Random = UnityEngine.Random;
 
 public class Spawner : MonoBehaviour
 {
+    public float spawnRate = 1;
     public int limitBallQueue = 5;
     
     //WARNING set in scene, careful when the scene has problem
@@ -54,7 +55,7 @@ public class Spawner : MonoBehaviour
 
     IEnumerator DelaySpawn()
     {
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(spawnRate);
         var go = Instantiate(ballQueue.Dequeue());
         ballQueue.Enqueue(AddRandomBall());
     }

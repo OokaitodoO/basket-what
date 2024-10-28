@@ -41,9 +41,6 @@ public class BallQueueUI : MonoBehaviour
                 ballSprites[i].sprite = _balls[i].GetComponent<ChargeBall>().mySprite;
             }
         }
-
-        Debug.Log($"ballsprite : {ballSprites.Length}");
-        Debug.Log($"ballqueue : {_balls.Length}");
     }
 
     private void ActiveSprite()

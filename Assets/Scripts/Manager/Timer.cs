@@ -42,6 +42,34 @@ public class Timer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //Cheat in the editor
+        #if UNITY_EDITOR
+        if (Input.GetKeyDown(KeyCode.F1))
+        {
+            TimeCounter = 160;
+        }
+        if (Input.GetKeyDown(KeyCode.F2))
+        {
+            TimeCounter = 120;
+        }
+        if (Input.GetKeyDown(KeyCode.F3))
+        {
+            TimeCounter = 90;
+        }
+        if (Input.GetKeyDown(KeyCode.F4))
+        {
+            TimeCounter = 70;
+        }
+        if (Input.GetKeyDown(KeyCode.F5))
+        {
+            TimeCounter = 50;
+        }
+        if (Input.GetKeyDown(KeyCode.F6))
+        {
+            TimeCounter = 10;
+        }
+        #endif
+        
         if(!_isTimer) return;
         
         timeText.SetText($"Time left : {(int)TimeCounter} sec");
@@ -52,5 +80,7 @@ public class Timer : MonoBehaviour
             _isTimer = false;
             onTimeUp?.Invoke();
         }
+
+        
     }
 }
