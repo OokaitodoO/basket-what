@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,9 +10,8 @@ public class EffectManager : MonoBehaviour
     public EffectScriptObject effectDataBase;
 
     public Dictionary<string, GameObject> EffectDict = new Dictionary<string, GameObject>();
-    
-    // Start is called before the first frame update
-    void Start()
+
+    private void OnEnable()
     {
         if (!Instance)
         {
@@ -21,7 +21,11 @@ public class EffectManager : MonoBehaviour
         {
             Destroy(this);
         }
-        
+    }
+
+    // Start is called before the first frame update
+    void Start()
+    {
         if (effectDataBase)
         {
             foreach (var effect in effectDataBase.Effects)
