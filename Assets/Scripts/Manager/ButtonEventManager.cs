@@ -64,11 +64,13 @@ public class ButtonEventManager : MonoBehaviour
     public void ResetHighScore()
     {
         PlayerPrefs.SetInt("HighScore", 0);
+        PlayerPrefs.Save();
         GameManager.Instance.highScore = PlayerPrefs.GetInt("HighScore");
     }
 
     public void ExitProgram()
     {
+        PlayerPrefs.Save();
         Application.Quit();
     }
 }

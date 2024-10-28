@@ -35,14 +35,46 @@ public class GameManager : MonoBehaviour
         if (!Instance)
         {
             Instance = this;
-            if(PlayerPrefs.HasKey("HighScore"))
+            if (PlayerPrefs.HasKey("HighScore"))
+            {
+                Debug.Log($"Has key");
                 highScore = PlayerPrefs.GetInt("HighScore");
+            }
+            else
+            {
+                Debug.Log($"No key");
+                PlayerPrefs.SetInt("HighScore", 0);
+            }
             DontDestroyOnLoad(this);
         }
         else
         {
             Destroy(gameObject);
         }
+    }
+
+    private void Update()
+    {
+        Debug.Log($"Get from playerPref (High score value) : {PlayerPrefs.GetInt("HighScore")}");
+
+#if UNITY_EDITOR
+        if (Input.GetKeyDown(KeyCode.F9))
+        {
+            Debug.Log($"Playerpref saved");
+            PlayerPrefs.Save();
+        }
+        if (Input.GetKeyDown(KeyCode.F10))
+        {
+            Debug.Log($"Delete key");
+            PlayerPrefs.DeleteKey("HighScore");
+        }
+
+        if (Input.GetKeyDown(KeyCode.F11))
+        {
+            Debug.Log($"Set key value");
+            PlayerPrefs.SetInt("HighScore", 10);
+        }
+#endif
     }
 
     private void Start()
@@ -52,8 +84,8 @@ public class GameManager : MonoBehaviour
 
     private void OnEnable()
     {
-        SceneManager.sceneLoaded += SceneManagerOnsceneLoaded; 
         Timer.onTimeUp += OnTimeUp;
+        SceneManager.sceneLoaded += SceneManagerOnsceneLoaded; 
     }
     private void OnDisable()
     {
@@ -65,6 +97,8 @@ public class GameManager : MonoBehaviour
     {
         _currentState = GameState.GameOver;
         highScore = CheckHighScore();
+        PlayerPrefs.SetInt("HighScore", highScore);
+        PlayerPrefs.Save();
         SceneManager.LoadScene("GameOver");
     }
 
@@ -72,7 +106,7 @@ public class GameManager : MonoBehaviour
     {
         if (score > highScore)
         {
-            PlayerPrefs.SetInt("HighScore", highScore);
+            PlayerPrefs.Save();
             return score;
         }
         else
