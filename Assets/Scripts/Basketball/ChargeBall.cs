@@ -26,7 +26,7 @@ public class ChargeBall : MonoBehaviour
 
     [Header("Audio")] 
     public AudioObject audioData;
-    public AudioMixer mixer;
+    [HideInInspector]public AudioMixer mixer;
 
     private Dictionary<string, AudioClip> _audioDict = new Dictionary<string, AudioClip>();
 
