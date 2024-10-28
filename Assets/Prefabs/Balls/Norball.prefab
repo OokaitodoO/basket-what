@@ -65,7 +65,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 3366704038849319640, guid: fa8824bed0b4993449f43939df48608e, type: 3}
+  - {fileID: 2100000, guid: e34e8e790404c7c45bb96ef2fed2bc2d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -151,6 +151,8 @@ MonoBehaviour:
   forwardForceMultiplier: 0.07
   maxDragDistance: 100
   mySprite: {fileID: 21300000, guid: 56116e0e4cbca1249946fab20950defa, type: 3}
+  audioData: {fileID: 11400000, guid: d896164842453ee47b184a55fdbdf1a7, type: 2}
+  mixer: {fileID: 24100000, guid: 44d54077f9746b14286c58e292db9d99, type: 2}
 --- !u!120 &8590842506575341440
 LineRenderer:
   serializedVersion: 2

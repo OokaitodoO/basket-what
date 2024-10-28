@@ -2380,6 +2380,8 @@ MonoBehaviour:
   _cmPerlin: {fileID: 0}
   amplitude: 3
   duration: 0.5
+  audioData: {fileID: 11400000, guid: 5e6a67c632024e44a9a89ce910d7d77a, type: 2}
+  SFXPrefab: {fileID: 7556375528286745281, guid: 90c4dd8611749f94f899aaf7ecf0f396, type: 3}
 --- !u!1 &8760642346987871834
 GameObject:
   m_ObjectHideFlags: 0

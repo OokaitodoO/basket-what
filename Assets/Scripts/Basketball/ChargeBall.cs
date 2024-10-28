@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class ChargeBall : MonoBehaviour
 {
@@ -20,6 +23,12 @@ public class ChargeBall : MonoBehaviour
 
     [Header("Sprite image")] 
     public Sprite mySprite;
+
+    [Header("Audio")] 
+    public AudioObject audioData;
+    public AudioMixer mixer;
+
+    private Dictionary<string, AudioClip> _audioDict = new Dictionary<string, AudioClip>();
 
     void Start()
     {
@@ -117,6 +126,9 @@ public class ChargeBall : MonoBehaviour
         lineRenderer.SetPosition(0,  transform.position);
         lineRenderer.SetPosition(1,  transform.position + combinedForce);
     }
-   
-  
+
+    private void OnCollisionEnter(Collision other)
+    {
+        AudioSource.PlayClipAtPoint(audioData.audioList[Random.Range(0, audioData.audioList.Count)].audio, transform.position, 1);
+    }
 }

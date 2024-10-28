@@ -36,6 +36,11 @@ public class EventClient : MonoBehaviour
     [Tooltip("Rate to spawn ball on bonus event time")]
     [Range(0.1f, 1)]
     public float spawnRate;
+
+    [Header("Audio")] 
+    public AudioObject audioData;
+    private Dictionary<string, AudioClip> _audioDict = new Dictionary<string, AudioClip>();
+    
     
     private List<GameObject> _eventObjects = new List<GameObject>();
     private Dictionary<string, bool> _eventCalled = new Dictionary<string, bool>();
@@ -45,6 +50,12 @@ public class EventClient : MonoBehaviour
     {
         EventInit();
         DisableAllEvent();
+        
+        //Init sound data
+        foreach (var data in audioData.audioList)
+        {
+            _audioDict.TryAdd(data.name, data.audio);
+        }
     }
 
     // Update is called once per frame
@@ -54,6 +65,7 @@ public class EventClient : MonoBehaviour
         {
             //call event here
             windEventObj.SetActive(true);
+            PlaySound(_audioDict["Windy"]);
             _eventCalled["WindEvent"] = true;
         }
         else if (EventCallCondition(slowTime, _eventCalled["SlowMotionEvent"]))
@@ -62,6 +74,7 @@ public class EventClient : MonoBehaviour
             DisableEvent(windEventObj);
             
             slowMotionEventObj.SetActive(true);
+            PlaySound(_audioDict["Drag"]);
             _eventCalled["SlowMotionEvent"] = true;
         }
         else if (EventCallCondition(endAllEventTime, _eventCalled["EndAllEvent"]))
@@ -75,6 +88,13 @@ public class EventClient : MonoBehaviour
             spawner.spawnRate = spawnRate;
             _eventCalled["BonusEvent"] = true;
         }
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        var source = GetComponent<AudioSource>();
+        source.clip = clip;
+        source.Play();
     }
 
     /// <summary>

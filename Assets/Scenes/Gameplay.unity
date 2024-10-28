@@ -97,7 +97,7 @@ LightmapSettings:
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 0}
-  m_LightingSettings: {fileID: 0}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: 884eed5128fb7ff438ebf0d4da2e669d, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -2382,12 +2382,12 @@ Light:
   m_Cookie: {fileID: 0}
   m_DrawHalo: 0
   m_Flare: {fileID: 0}
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_CullingMask:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 1
+  m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
@@ -8214,6 +8214,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: NormalHoop
       objectReference: {fileID: 0}
+    - target: {fileID: 1581835333296209928, guid: ff472c99fa21b8343bd5b89791e610b6, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 595c0856163a11943970afd2ece69eb1, type: 2}
+    - target: {fileID: 2156046637409163899, guid: ff472c99fa21b8343bd5b89791e610b6, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: d6bdc767fed433348b399b4ece06e855, type: 2}
     - target: {fileID: 3542634606345261311, guid: ff472c99fa21b8343bd5b89791e610b6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

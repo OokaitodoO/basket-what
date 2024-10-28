@@ -10,6 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e10c9248e88ff454cb8b96c49e3b22c8, type: 3}
-  m_Name: AudioStorage
+  m_Name: EventSoundData
   m_EditorClassIdentifier: 
-  audioData: []
+  audioList:
+  - name: Drag
+    audio: {fileID: 8300000, guid: ffe74c0ea8f794940a34f7f14ffb7295, type: 3}
+  - name: Windy
+    audio: {fileID: 8300000, guid: 50f6a4da69fd69d4b8304ccdbe99a1cd, type: 3}

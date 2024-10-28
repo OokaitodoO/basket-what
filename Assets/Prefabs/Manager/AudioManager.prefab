@@ -45,7 +45,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2384924e3dc9cbb40aeb6cc4365716e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  audioDataBase: {fileID: 11400000, guid: 5d90cfecc43c09645b6b5c496f3e9c71, type: 2}
 --- !u!82 &725728571478889377
 AudioSource:
   m_ObjectHideFlags: 0
@@ -55,12 +54,12 @@ AudioSource:
   m_GameObject: {fileID: 6973590982520601607}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 3210330884254171573, guid: 44d54077f9746b14286c58e292db9d99, type: 2}
+  m_audioClip: {fileID: 8300000, guid: 963e25d74d0d5e34a88f0acb58659c42, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
